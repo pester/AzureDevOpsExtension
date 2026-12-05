@@ -13,7 +13,7 @@ steps:
       usePSCore: ${{ parameters.pscore }}
       CodeCoverageFolder: './Extension/tests'
       PesterVersion: OtherVersion
-      preferredPesterVersion: 5.0.2
+      preferredPesterVersion: 6.2.0
 
   - task: PublishTestResults@2
     displayName: 'Publish Test Results Test-Pester.XML'

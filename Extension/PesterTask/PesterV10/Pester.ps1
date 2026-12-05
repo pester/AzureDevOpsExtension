@@ -154,6 +154,9 @@ else {
     $result = Invoke-Pester -Configuration  ([PesterConfiguration]$PesterConfig) 2> $null
 }
 
-if ($Result.Failed.Count -gt 0) {
-    Write-Error "Pester Failed at least one test. Please see results for details."
+# $Result.Failed holds the tests that ran and failed, so it stays empty when a test file does
+# not load at all. Result covers that case as well, and stays Passed when tests are skipped or
+# inconclusive.
+if ('Passed' -ne $Result.Result) {
+    Write-Error "Pester run result was '$($Result.Result)', with $($Result.FailedCount) failed tests and $($Result.FailedContainersCount) test files that did not run. Please see results for details."
 }

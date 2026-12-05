@@ -9,7 +9,12 @@
            "test/"
          ],
          "outDir": "dist",
-         "sourceMap":  true
+         "sourceMap":  true,
+         "types": [
+           "node",
+           "mocha",
+           "chai"
+         ]
       },
       "baseUrl": ".",
       "paths": {
